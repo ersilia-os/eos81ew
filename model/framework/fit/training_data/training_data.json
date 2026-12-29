@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos81ew",
+  "slug": "ncats-pampa5",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "Public subset only: 486 compounds that NCATS deposited in PubChem, 43 of them with low permeability. The model was trained on 4,181 in-house ones; which of them are in this file is not known. A 1 means low permeability.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "public_only",
+  "n_trained": 4181,
+  "data_match": "close",
+  "endpoints": [
+    {
+      "name": "pampa5_proba1",
+      "status": "extracted",
+      "file": "data/pampa5_proba1.csv",
+      "n_rows": 486,
+      "n_positives": 43,
+      "label_type": "binary",
+      "label_rule": "1 = low permeability at pH 5, below 10 x 10^-6 cm/s; 0 = moderate or high (the authors' class)",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1645871/CSV",
+      "data_license": "CC0-1.0",
+      "data_license_source": "https://opendata.ncats.nih.gov/",
+      "data_license_basis": "database-terms",
+      "evidence": "Chemprop arguments of the checkpoint: train_data_size 4181. The output is the probability of low permeability, class 1 of the authors. All 486 labels equal the class in the deposit (checked 2026-12-28).",
+      "note": "PubChem AID 1645871. The assay has no inconclusive compounds. PubChem's Active means the opposite: moderate or high permeability. The October file had PubChem's Active as 1, so all its labels were inverted.",
+      "source_key": "class in the column Analysis Comment",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
